@@ -15,7 +15,7 @@ def run(keys, outcome):
     assert lines[-1] == outcome, output
     return "".join(lines[-6:-1]).replace(" ", "")
 
-won = run("CJQX" + "".join(k for k in cells if k not in mines), "SURVEY COMPLETE")
+won = run("CJQX" + "".join(k for k in cells if k not in mines), "MINEFIELD CLEAR")
 assert won == "".join("!" if k in mines else clue(k) for k in cells)
 assert run("ac", "SIGNAL LOST") == "01*de01hij11mnopqrstuvwxy"
 for k in sorted(mines):

@@ -11,6 +11,7 @@ int main(int argc,char**argv){
     cpu.reset=1; tick(); cpu.reset=0;
     std::string moves=argc>1?argv[1]:"";
     size_t index=0;
+    unsigned retired=0;
     for(unsigned cycle=0;cycle<5000000;cycle++){
         if(cpu.pc>=sizeof ram) break;
         cpu.ins=ram[cpu.pc/4]; cpu.eval();
@@ -18,7 +19,7 @@ int main(int argc,char**argv){
         bool load=(cpu.ins&127)==3;
         if(cpu.trap){
             if(cpu.ins==0x00100073){
-                std::cerr<<cycle<<" instructions\n"; return 0;
+                std::cerr<<retired<<" instructions, "<<cycle<<" cycles, IPC "<<(cycle ? double(retired)/cycle : 0)<<"\n"; return 0;
             }
             break;
         }
@@ -39,7 +40,7 @@ int main(int argc,char**argv){
                 word=(word&~mask)|(cpu.wd&mask);
             }
         }else if(load || cpu.we) break;
-        cpu.eval(); tick();
+        cpu.eval(); tick(); ++retired;
     }
     std::cerr<<"Fault or timeout at PC "<<std::hex<<cpu.pc<<" ins "<<cpu.ins<<"\n";
     return 1;

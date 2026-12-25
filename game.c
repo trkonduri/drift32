@@ -1,4 +1,4 @@
-// Drift Survey. Lowercase opens a sector, uppercase toggles a marker.
+// Drift32 Minefield. Lowercase opens a sector, uppercase toggles a marker.
 #define TX (*(volatile unsigned *)0x10000)
 #define RX (*(volatile unsigned *)0x10004)
 static unsigned char state[25];
@@ -20,7 +20,7 @@ static void board(void){
     }
 }
 void play(void){
-    say("DRIFT SURVEY / 4 hazards\n");
+    say("DRIFT32 MINEFIELD / 4 hazards\n");
     int left=21;
     while(left){
         board();
@@ -46,5 +46,5 @@ void play(void){
                 }
         } while(changed);
     }
-    board(); say("SURVEY COMPLETE\n");
+    board(); say("MINEFIELD CLEAR\n");
 }

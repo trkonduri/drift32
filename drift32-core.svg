@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" font-family="DejaVu Sans, sans-serif">
+<title>Drift32 single-cycle RV32I datapath</title>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#246778"/></marker></defs>
+<rect width="1400" height="920" fill="#f5f8fa"/>
+<text x="42" y="56" font-size="34" fill="#173447" font-weight="700">Drift32   /   RV32I core</text>
+<text x="42" y="90" font-size="16" fill="#173447" font-weight="400">Single-cycle datapath   •   32-bit data paths unless marked   •   Matching signal names indicate connections</text>
+<text x="1110" y="54" font-size="18" fill="#246778" font-weight="700">CORE.SV     /     RTL</text>
+<rect x="45" y="165" width="165" height="108" rx="9" stroke="#304f92" stroke-width="2" fill="white"/><rect x="45" y="177" width="5" height="30" fill="#304f92"/>
+<text x="61" y="197" font-size="20" fill="#304f92" font-weight="700">PC register</text>
+<text x="61" y="227" font-size="16" fill="#173447" font-weight="400">reset → 0</text>
+<text x="61" y="251" font-size="16" fill="#173447" font-weight="400">else npc</text>
+<rect x="305" y="165" width="235" height="108" rx="9" stroke="#99530d" stroke-width="2" fill="white"/><rect x="305" y="177" width="5" height="30" fill="#99530d"/>
+<text x="321" y="197" font-size="20" fill="#99530d" font-weight="700">Instruction port</text>
+<text x="321" y="227" font-size="16" fill="#173447" font-weight="400">pc → external RAM</text>
+<text x="321" y="251" font-size="16" fill="#173447" font-weight="400">ins ← RAM[pc]</text>
+<rect x="620" y="165" width="300" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="620" y="177" width="5" height="30" fill="#246778"/>
+<text x="636" y="197" font-size="20" fill="#246778" font-weight="700">Decode &amp; immediates</text>
+<text x="636" y="227" font-size="16" fill="#173447" font-weight="400">op, f, hi → control</text>
+<text x="636" y="251" font-size="16" fill="#173447" font-weight="400">rs, rt, rd [5]  ·  I S B U J</text>
+<rect x="1020" y="165" width="330" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="1020" y="177" width="5" height="30" fill="#246778"/>
+<text x="1036" y="197" font-size="20" fill="#246778" font-weight="700">Next PC select</text>
+<text x="1036" y="227" font-size="16" fill="#173447" font-weight="400">pc + 4  /  pc + B if taken</text>
+<text x="1036" y="251" font-size="16" fill="#173447" font-weight="400">pc + J  /  addr &amp; ~1 (JALR)</text>
+<path d="M210 219H305" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="245" y="209" font-size="16" fill="#173447" font-weight="400">pc</text>
+<path d="M540 219H620" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="568" y="209" font-size="16" fill="#173447" font-weight="400">ins</text>
+<path d="M920 219H1020" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="942" y="209" font-size="16" fill="#173447" font-weight="400">op, B, J</text>
+<path d="M1185 165V125H128V165" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="610" y="119" font-size="16" fill="#173447" font-weight="400">npc</text>
+<rect x="45" y="370" width="275" height="108" rx="9" stroke="#304f92" stroke-width="2" fill="white"/><rect x="45" y="382" width="5" height="30" fill="#304f92"/>
+<text x="61" y="402" font-size="20" fill="#304f92" font-weight="700">Register file</text>
+<text x="61" y="432" font-size="16" fill="#173447" font-weight="400">rs → a     rt → b     x0 = 0</text>
+<text x="61" y="456" font-size="16" fill="#173447" font-weight="400">rd ≠ 0 → write result</text>
+<path d="M650 273V321H180V370" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="315" y="312" font-size="16" fill="#173447" font-weight="400">rs, rt, rd</text>
+<rect x="430" y="370" width="280" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="430" y="382" width="5" height="30" fill="#246778"/>
+<text x="446" y="402" font-size="20" fill="#246778" font-weight="700">ALU &amp; U-type ops</text>
+<text x="446" y="432" font-size="16" fill="#173447" font-weight="400">a op (b or I)  ·  shifts</text>
+<text x="446" y="456" font-size="16" fill="#173447" font-weight="400">SLT/U  ·  U  ·  pc + U</text>
+<path d="M320 420H430" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="343" y="409" font-size="16" fill="#173447" font-weight="400">a, b</text>
+<path d="M740 273V341H575V370" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="589" y="334" font-size="16" fill="#173447" font-weight="400">I, U, control</text>
+<rect x="1020" y="370" width="330" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="1020" y="382" width="5" height="30" fill="#246778"/>
+<text x="1036" y="402" font-size="20" fill="#246778" font-weight="700">Branch comparator</text>
+<text x="1036" y="432" font-size="16" fill="#173447" font-weight="400">a, b → equal or less than</text>
+<text x="1036" y="456" font-size="16" fill="#173447" font-weight="400">signed / unsigned  ·  f</text>
+<path d="M1185 370V273" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="1197" y="327" font-size="16" fill="#173447" font-weight="400">take</text>
+<rect x="45" y="565" width="275" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="45" y="577" width="5" height="30" fill="#246778"/>
+<text x="61" y="597" font-size="20" fill="#246778" font-weight="700">Address adder</text>
+<text x="61" y="627" font-size="16" fill="#173447" font-weight="400">a + I for loads and JALR</text>
+<text x="61" y="651" font-size="16" fill="#173447" font-weight="400">a + S for stores</text>
+<path d="M180 478V565" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="193" y="531" font-size="16" fill="#173447" font-weight="400">a</text>
+<rect x="430" y="565" width="280" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="430" y="577" width="5" height="30" fill="#246778"/>
+<text x="446" y="597" font-size="20" fill="#246778" font-weight="700">Store alignment</text>
+<text x="446" y="627" font-size="16" fill="#173447" font-weight="400">wd = b &lt;&lt; (8 × addr[1:0])</text>
+<text x="446" y="651" font-size="16" fill="#173447" font-weight="400">mask → gated we [4]</text>
+<path d="M320 614H430" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="334" y="603" font-size="16" fill="#173447" font-weight="400">addr[1:0]</text>
+<rect x="810" y="565" width="230" height="108" rx="9" stroke="#99530d" stroke-width="2" fill="white"/><rect x="810" y="577" width="5" height="30" fill="#99530d"/>
+<text x="826" y="597" font-size="20" fill="#99530d" font-weight="700">Data port</text>
+<text x="826" y="627" font-size="16" fill="#173447" font-weight="400">addr, wd, we → RAM</text>
+<text x="826" y="651" font-size="16" fill="#173447" font-weight="400">data ← RAM word</text>
+<path d="M710 614H810" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="722" y="604" font-size="16" fill="#173447" font-weight="400">wd, we</text>
+<path d="M320 650H367V700H918V673" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="540" y="693" font-size="16" fill="#173447" font-weight="400">addr</text>
+<rect x="1100" y="565" width="250" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="1100" y="577" width="5" height="30" fill="#246778"/>
+<text x="1116" y="597" font-size="20" fill="#246778" font-weight="700">Load alignment</text>
+<text x="1116" y="627" font-size="16" fill="#173447" font-weight="400">data &gt;&gt; (8 × addr[1:0])</text>
+<text x="1116" y="651" font-size="16" fill="#173447" font-weight="400">extend byte / half / word</text>
+<path d="M1040 619H1100" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<rect x="810" y="370" width="155" height="108" rx="9" stroke="#246778" stroke-width="2" fill="white"/><rect x="810" y="382" width="5" height="30" fill="#246778"/>
+<text x="826" y="402" font-size="20" fill="#246778" font-weight="700">Writeback</text>
+<text x="826" y="432" font-size="16" fill="#173447" font-weight="400">ALU / load</text>
+<text x="826" y="456" font-size="16" fill="#173447" font-weight="400">or pc + 4</text>
+<path d="M710 420H810" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<path d="M1225 565V521H888V478" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="1005" y="513" font-size="16" fill="#173447" font-weight="400">load</text>
+<path d="M860 478V498H395V347H270V370" stroke="#246778" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>
+<text x="538" y="519" font-size="16" fill="#173447" font-weight="400">result → rd</text>
+<text x="45" y="755" font-size="18" fill="#246778" font-weight="700">RISING EDGE    /    STATE AND TRAPS</text>
+<text x="45" y="793" font-size="19" fill="#173447" font-weight="400">Reset sets pc to zero. A trap holds pc and suppresses register writes. Both reset and trap force we to zero.</text>
+<text x="45" y="827" font-size="19" fill="#173447" font-weight="400">Illegal instructions, ECALL, EBREAK, misaligned accesses and misaligned next PCs trigger trap.</text>
+<text x="45" y="881" font-size="16" fill="#173447" font-weight="400">Blue = clocked state     •     Teal = combinational logic     •     Amber = external memory interfaces     •     FENCE completes in one cycle</text></svg>
