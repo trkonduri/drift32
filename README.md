@@ -1,7 +1,7 @@
 # Drift32
 A five-stage pipelined RV32I CPU in SystemVerilog running **Drift32 Minefield**, a bare-metal mine-clearing puzzle. The [Voyager demonstration](https://openai.com/index/voyager/) inspired the RTL-to-workload experiment. This educational core uses in-order execution and has no Linux or out-of-order machinery.
 
-[Play Drift32 Minefield](https://drift32-survey.velvetdisc256.chatgpt.site) · Private browser demo running the compiled firmware in a JavaScript RV32I emulator.
+[Play Drift32 Minefield](https://drift32-survey.velvetdisc256.chatgpt.site) · Public browser demo running the compiled firmware in a JavaScript RV32I emulator.
 
 ## Core schematic
 
