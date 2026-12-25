@@ -12,3 +12,17 @@ test: all
 clean:
 	rm -rf obj_dir game.elf game.bin
 .PHONY: all play test clean
+
+.PHONY: ppa45
+ppa45: all
+	bash run45.sh
+
+.PHONY: dhrystone dhrystone45
+dhrystone: obj_dir/Vcore
+	python3 dhrystone.py
+
+dhrystone45: ppa45 dhrystone
+	cp build45/mapped.v build45/ng.lib sta45.tcl build45/dhry/
+	cd build45/dhry && MHZ=400 sta -no_init -exit sta45.tcl >400.log 2>&1
+	! grep -E '^Error|^Warning' build45/dhry/400.log
+	grep -E '^worst slack|^Total ' build45/dhry/400.log

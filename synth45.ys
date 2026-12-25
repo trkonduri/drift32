@@ -1,0 +1,9 @@
+read_liberty -lib -ignore_miss_func ng.lib
+read_verilog -sv core.sv
+synth -top core -noabc
+dfflibmap -liberty ng.lib
+abc -liberty ng.lib -constr abc.constr
+clean
+check -assert
+stat -liberty ng.lib
+write_verilog -noattr -noexpr -nodec mapped.v
