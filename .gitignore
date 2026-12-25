@@ -4,3 +4,4 @@ game.bin
 game.elf
 .codex/
 /build45/
+/timing.vcd

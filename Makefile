@@ -10,7 +10,7 @@ play: all
 test: all
 	python3 test.py
 clean:
-	rm -rf obj_dir game.elf game.bin
+	rm -rf obj_dir game.elf game.bin timing.vcd
 .PHONY: all play test clean
 
 .PHONY: ppa45
@@ -26,3 +26,9 @@ dhrystone45: ppa45 dhrystone
 	cd build45/dhry && MHZ=400 sta -no_init -exit sta45.tcl >400.log 2>&1
 	! grep -E '^Error|^Warning' build45/dhry/400.log
 	grep -E '^worst slack|^Total ' build45/dhry/400.log
+
+.PHONY: timing
+timing:
+	mkdir -p obj_dir/timing
+	verilator-cli --binary --timing --assert --trace -j 4 --top-module timing_tb --Mdir obj_dir/timing core.sv timing_tb.sv
+	./obj_dir/timing/Vtiming_tb

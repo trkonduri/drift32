@@ -9,6 +9,26 @@ A five-stage pipelined RV32I CPU in SystemVerilog running **Drift32 Minefield**,
 
 [Open the full-size schematic](drift32-core.svg)
 
+## Pipeline timing and forwarding
+
+[Full-size diagram](timing.svg) · [Verilator waveform](forwarding.vcd) · [Self-checking testbench](timing_tb.sv)
+
+![Seven instructions through five pipeline stages with MEM and WB forwarding and a one-cycle load-use stall](timing.svg)
+
+### Where forwarding happens
+
+Each EX operand independently selects the newest matching nonzero destination. The input to `bypass()` is the source register number and its latched ID value. MEM wins over WB. If neither matches, EX uses the latched value. The two forwarded values feed ALU operations, branch comparisons, address generation and store data.
+
+| Path | RTL in core.sv | Example in the trace |
+| --- | --- | --- |
+| EX/MEM → EX | [bypass, lines 31–36](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L31-L36) selects mresult when mv, mwrite and the destination match. | C5 supplies x2 = 7 to I3. C10 supplies x6 = 42 to the [store data path](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L133). |
+| MEM/WB → EX | [bypass, lines 33–36](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L33-L36) selects wresult for a matching committed write. | C5 supplies x1 = 5 to I3. C9 supplies loaded x5 = 25 to I6. |
+| MEM/WB → ID | [read_reg, lines 22–24](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L22-L24) bypasses a same-cycle register write before [ra and rb latch](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L143-L144). | I4 reads x1 = 5 in C5. I6 reads x4 = 17 in C8. |
+
+**Why the bubble?** A load's data reaches [wresult at the end of MEM](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L129). In C7 the [interlock](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L103-L105) detects I6 needs x5. It [holds PC and IF/ID and clears ev](https://github.com/trkonduri/drift32/blob/18308fd1a05a0ecdc95af24a17572f17970d3c27/core.sv#L140-L145). C8 has no valid EX instruction. I6 executes in C9 using WB data.
+
+Run `make timing` to print stage occupancy and generate `timing.vcd`. In GTKWave inspect `dut.a`, `dut.b`, `dut.ra`, `dut.rb`, `dut.mresult`, `dut.wresult`, `dut.stall`, `dut.ev` and `dut.wd`. The testbench clock illustrates cycle order only. The delay is unrelated to the 45 nm timing estimate.
+
 ## Pipeline behavior
 
 | Stage | Operation |

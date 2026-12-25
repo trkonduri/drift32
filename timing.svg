@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020" font-family="DejaVu Sans, sans-serif">
+<title>Drift32 forwarding and load-use timing</title>
+<rect width="1500" height="1020" fill="#f7fafc"/>
+<text x="40" y="56" font-size="34" fill="#183249" font-weight="700" text-anchor="start">Drift32   /   Forwarding and load-use timing</text>
+<text x="40" y="95" font-size="21" fill="#183249" font-weight="400" text-anchor="start">Verilator RTL trace    •    7 instructions    /    12 cycles    /    1 stall    /    0 redirects</text>
+<text x="42" y="160" font-size="20" fill="#183249" font-weight="700" text-anchor="start">Instruction</text>
+<rect x="349" y="126" width="92" height="570" rx="7" fill="#eaf0f6"/>
+<text x="395" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C1</text>
+<rect x="444" y="126" width="92" height="570" rx="7" fill="#f1f5f8"/>
+<text x="490" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C2</text>
+<rect x="539" y="126" width="92" height="570" rx="7" fill="#eaf0f6"/>
+<text x="585" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C3</text>
+<rect x="634" y="126" width="92" height="570" rx="7" fill="#f1f5f8"/>
+<text x="680" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C4</text>
+<rect x="729" y="126" width="92" height="570" rx="7" fill="#eaf0f6"/>
+<text x="775" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C5</text>
+<rect x="824" y="126" width="92" height="570" rx="7" fill="#f1f5f8"/>
+<text x="870" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C6</text>
+<rect x="919" y="126" width="92" height="570" rx="7" fill="#eaf0f6"/>
+<text x="965" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C7</text>
+<rect x="1014" y="126" width="92" height="570" rx="7" fill="#f1f5f8"/>
+<text x="1060" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C8</text>
+<rect x="1109" y="126" width="92" height="570" rx="7" fill="#eaf0f6"/>
+<text x="1155" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C9</text>
+<rect x="1204" y="126" width="92" height="570" rx="7" fill="#f1f5f8"/>
+<text x="1250" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C10</text>
+<rect x="1299" y="126" width="92" height="570" rx="7" fill="#eaf0f6"/>
+<text x="1345" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C11</text>
+<rect x="1394" y="126" width="92" height="570" rx="7" fill="#f1f5f8"/>
+<text x="1440" y="160" font-size="19" fill="#183249" font-weight="700" text-anchor="middle">C12</text>
+<text x="40" y="234" font-size="19" fill="#007568" font-weight="700" text-anchor="start">I1</text>
+<text x="89" y="234" font-size="20" fill="#183249" font-weight="700" text-anchor="start">addi x1, x0, 5</text>
+<text x="40" y="308" font-size="19" fill="#007568" font-weight="700" text-anchor="start">I2</text>
+<text x="89" y="308" font-size="20" fill="#183249" font-weight="700" text-anchor="start">addi x2, x0, 7</text>
+<text x="40" y="382" font-size="19" fill="#007568" font-weight="700" text-anchor="start">I3</text>
+<text x="89" y="382" font-size="20" fill="#183249" font-weight="700" text-anchor="start">add x3, x1, x2</text>
+<text x="40" y="456" font-size="19" fill="#007568" font-weight="700" text-anchor="start">I4</text>
+<text x="89" y="456" font-size="20" fill="#183249" font-weight="700" text-anchor="start">add x4, x1, x3</text>
+<text x="40" y="530" font-size="19" fill="#007568" font-weight="700" text-anchor="start">I5</text>
+<text x="89" y="530" font-size="20" fill="#183249" font-weight="700" text-anchor="start">lw x5, 128(x0)</text>
+<text x="40" y="604" font-size="19" fill="#007568" font-weight="700" text-anchor="start">I6</text>
+<text x="89" y="604" font-size="20" fill="#183249" font-weight="700" text-anchor="start">add x6, x5, x4</text>
+<text x="40" y="678" font-size="19" fill="#007568" font-weight="700" text-anchor="start">I7</text>
+<text x="89" y="678" font-size="20" fill="#183249" font-weight="700" text-anchor="start">sw x6, 132(x0)</text>
+<rect x="360" y="207" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="395" y="233" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">IF</text>
+<rect x="455" y="281" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="490" y="307" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">IF</text>
+<rect x="455" y="207" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="490" y="233" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">ID</text>
+<rect x="550" y="355" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="585" y="381" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">IF</text>
+<rect x="550" y="281" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="585" y="307" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">ID</text>
+<rect x="550" y="207" width="70" height="40" rx="7" fill="#193b53"/>
+<text x="585" y="233" font-size="17" fill="white" font-weight="700" text-anchor="middle">EX</text>
+<rect x="645" y="429" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="680" y="455" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">IF</text>
+<rect x="645" y="355" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="680" y="381" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">ID</text>
+<rect x="645" y="281" width="70" height="40" rx="7" fill="#193b53"/>
+<text x="680" y="307" font-size="17" fill="white" font-weight="700" text-anchor="middle">EX</text>
+<rect x="645" y="207" width="70" height="40" rx="7" fill="#007568"/>
+<text x="680" y="233" font-size="17" fill="white" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="740" y="503" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="775" y="529" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">IF</text>
+<rect x="740" y="429" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="775" y="455" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">ID</text>
+<rect x="740" y="355" width="70" height="40" rx="7" fill="#193b53"/>
+<text x="775" y="381" font-size="17" fill="white" font-weight="700" text-anchor="middle">EX</text>
+<rect x="740" y="281" width="70" height="40" rx="7" fill="#007568"/>
+<text x="775" y="307" font-size="17" fill="white" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="740" y="207" width="70" height="40" rx="7" fill="#2656a5"/>
+<text x="775" y="233" font-size="17" fill="white" font-weight="700" text-anchor="middle">WB</text>
+<rect x="835" y="577" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="870" y="603" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">IF</text>
+<rect x="835" y="503" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="870" y="529" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">ID</text>
+<rect x="835" y="429" width="70" height="40" rx="7" fill="#193b53"/>
+<text x="870" y="455" font-size="17" fill="white" font-weight="700" text-anchor="middle">EX</text>
+<rect x="835" y="355" width="70" height="40" rx="7" fill="#007568"/>
+<text x="870" y="381" font-size="17" fill="white" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="835" y="281" width="70" height="40" rx="7" fill="#2656a5"/>
+<text x="870" y="307" font-size="17" fill="white" font-weight="700" text-anchor="middle">WB</text>
+<rect x="930" y="651" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="965" y="677" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">IF</text>
+<rect x="930" y="577" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="965" y="603" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">ID</text>
+<rect x="930" y="503" width="70" height="40" rx="7" fill="#193b53"/>
+<text x="965" y="529" font-size="17" fill="white" font-weight="700" text-anchor="middle">EX</text>
+<rect x="930" y="429" width="70" height="40" rx="7" fill="#007568"/>
+<text x="965" y="455" font-size="17" fill="white" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="930" y="355" width="70" height="40" rx="7" fill="#2656a5"/>
+<text x="965" y="381" font-size="17" fill="white" font-weight="700" text-anchor="middle">WB</text>
+<rect x="1025" y="651" width="70" height="40" rx="7" fill="#9c4606"/>
+<text x="1060" y="677" font-size="17" fill="white" font-weight="700" text-anchor="middle">IF *</text>
+<rect x="1025" y="577" width="70" height="40" rx="7" fill="#9c4606"/>
+<text x="1060" y="603" font-size="17" fill="white" font-weight="700" text-anchor="middle">ID *</text>
+<rect x="1025" y="503" width="70" height="40" rx="7" fill="#007568"/>
+<text x="1060" y="529" font-size="17" fill="white" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="1025" y="429" width="70" height="40" rx="7" fill="#2656a5"/>
+<text x="1060" y="455" font-size="17" fill="white" font-weight="700" text-anchor="middle">WB</text>
+<rect x="1120" y="651" width="70" height="40" rx="7" fill="#d4e0eb"/>
+<text x="1155" y="677" font-size="17" fill="#183249" font-weight="700" text-anchor="middle">ID</text>
+<rect x="1120" y="577" width="70" height="40" rx="7" fill="#193b53"/>
+<text x="1155" y="603" font-size="17" fill="white" font-weight="700" text-anchor="middle">EX</text>
+<rect x="1120" y="503" width="70" height="40" rx="7" fill="#2656a5"/>
+<text x="1155" y="529" font-size="17" fill="white" font-weight="700" text-anchor="middle">WB</text>
+<rect x="1215" y="651" width="70" height="40" rx="7" fill="#193b53"/>
+<text x="1250" y="677" font-size="17" fill="white" font-weight="700" text-anchor="middle">EX</text>
+<rect x="1215" y="577" width="70" height="40" rx="7" fill="#007568"/>
+<text x="1250" y="603" font-size="17" fill="white" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="1310" y="651" width="70" height="40" rx="7" fill="#007568"/>
+<text x="1345" y="677" font-size="17" fill="white" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="1310" y="577" width="70" height="40" rx="7" fill="#2656a5"/>
+<text x="1345" y="603" font-size="17" fill="white" font-weight="700" text-anchor="middle">WB</text>
+<rect x="1405" y="651" width="70" height="40" rx="7" fill="#2656a5"/>
+<text x="1440" y="677" font-size="17" fill="white" font-weight="700" text-anchor="middle">WB</text>
+<path d="M740 227H731V375H740" stroke="#2656a5" stroke-width="3" fill="none"/><path d="M740 375l-7 -5v10Z" fill="#2656a5"/>
+<path d="M775 321V354" stroke="#007568" stroke-width="3" fill="none"/><path d="M775 355l-6 -10h12Z" fill="#007568"/>
+<path d="M810 227H819V449H810" stroke="#7e409f" stroke-width="3" fill="none"/><path d="M810 449l7 -5v10Z" fill="#7e409f"/>
+<path d="M870 395V428" stroke="#007568" stroke-width="3" fill="none"/><path d="M870 429l-6 -10h12Z" fill="#007568"/>
+<path d="M1095 449H1104V597H1095" stroke="#7e409f" stroke-width="3" fill="none"/><path d="M1095 597l7 -5v10Z" fill="#7e409f"/>
+<path d="M1155 543V576" stroke="#2656a5" stroke-width="3" fill="none"/><path d="M1155 577l-6 -10h12Z" fill="#2656a5"/>
+<path d="M1250 617V650" stroke="#007568" stroke-width="3" fill="none"/><path d="M1250 651l-6 -10h12Z" fill="#007568"/>
+<rect x="45" y="724" width="26" height="9" rx="7" fill="#007568"/>
+<text x="85" y="735" font-size="20" fill="#007568" font-weight="700" text-anchor="start">MEM → EX</text>
+<rect x="400" y="724" width="26" height="9" rx="7" fill="#2656a5"/>
+<text x="440" y="735" font-size="20" fill="#2656a5" font-weight="700" text-anchor="start">WB → EX</text>
+<rect x="755" y="724" width="26" height="9" rx="7" fill="#7e409f"/>
+<text x="795" y="735" font-size="20" fill="#7e409f" font-weight="700" text-anchor="start">WB → ID</text>
+<rect x="1110" y="724" width="26" height="9" rx="7" fill="#9c4606"/>
+<text x="1150" y="735" font-size="20" fill="#9c4606" font-weight="700" text-anchor="start">* Held stage</text>
+<text x="45" y="797" font-size="20" fill="#2656a5" font-weight="700" text-anchor="start">C5</text>
+<text x="178" y="797" font-size="20" fill="#183249" font-weight="400" text-anchor="start">I3 receives x1 = 5 from WB and x2 = 7 from MEM. I4 also reads x1 = 5 in ID.</text>
+<text x="45" y="842" font-size="20" fill="#007568" font-weight="700" text-anchor="start">C6</text>
+<text x="178" y="842" font-size="20" fill="#183249" font-weight="400" text-anchor="start">I4 receives x3 = 12 from MEM and computes x4 = 17.</text>
+<text x="45" y="887" font-size="20" fill="#9c4606" font-weight="700" text-anchor="start">C7–8</text>
+<text x="178" y="887" font-size="20" fill="#183249" font-weight="400" text-anchor="start">The load stalls I6 and I7 for one cycle. EX is empty in C8 while I6 reads x4 = 17 from WB.</text>
+<text x="45" y="932" font-size="20" fill="#2656a5" font-weight="700" text-anchor="start">C9</text>
+<text x="178" y="932" font-size="20" fill="#183249" font-weight="400" text-anchor="start">I6 receives the loaded x5 = 25 from WB and computes x6 = 42.</text>
+<text x="45" y="977" font-size="20" fill="#007568" font-weight="700" text-anchor="start">C10–11</text>
+<text x="178" y="977" font-size="20" fill="#183249" font-weight="400" text-anchor="start">I7 forwards x6 from MEM into its store data, then writes 42 to address 132 in C11.</text></svg>
